@@ -905,3 +905,103 @@
       .task-dialog, .task-options-menu { zoom: var(--ui-zoom); }
       .task-dialog { max-height: calc((100dvh - 32px) / var(--ui-zoom)); }
     }
+
+    /* ==========================================================================
+       PHONE LAYOUT
+       On phones the to-do and calendar cards switch from absolute Figma
+       positions to normal flow, so text can grow and the cards grow with it.
+       Everything you tap is at least 44px (--touch-target).
+       ========================================================================== */
+    @media (max-width: 580px) {
+      :root { --touch-target: 44px; --ui-zoom: 1.3; }
+
+      .everyday-sub { font-size: 15px; line-height: 20px; height: auto; }
+      .settings-button { width: var(--touch-target); height: var(--touch-target); top: 2px; right: 0; }
+      .settings-button svg { width: 20px; height: 20px; }
+
+      /* Clock */
+      .clock-card { width: 100%; }
+      .clock-day { font-size: 17px; line-height: 22px; height: auto; top: 30px; }
+      .clock-date { font-size: 13px; line-height: 18px; height: auto; top: 56px; }
+
+      /* To-do card: a two-column grid (title | clear button), rows below span both */
+      .todo-card {
+        width: 100%; height: auto;
+        display: grid; grid-template-columns: 1fr auto; align-items: center;
+        gap: 12px; padding: 24px 20px 20px;
+      }
+      .todo-card > .todo-title, .todo-card > .clear-finished-button, .todo-card > .task-views,
+      .todo-card > .task-filter-bar, .todo-card > .todo-items-list, .todo-card > .add-task-row,
+      .todo-card > .daily-progress {
+        position: static; left: auto; right: auto; top: auto; bottom: auto; width: auto; height: auto;
+      }
+      .todo-card > .task-views, .todo-card > .task-filter-bar, .todo-card > .todo-items-list,
+      .todo-card > .add-task-row, .todo-card > .daily-progress { grid-column: 1 / -1; }
+      .todo-title { font-size: 20px; line-height: 26px; }
+      .clear-finished-button { min-height: var(--touch-target); padding: 0 14px; border-radius: 12px; font: 13px/18px 'Short Stack', sans-serif; }
+      .task-views { padding: 4px; border-radius: 14px; }
+      .task-views button { min-height: var(--touch-target); border-radius: 11px; font: 14px/18px 'Short Stack', sans-serif; }
+      .task-filter-bar { font-size: 13px; line-height: 18px; }
+      #show-all-tasks { min-height: var(--touch-target); padding: 0 4px; }
+      .todo-items-list { max-height: 360px; }
+      .todo-row:not(.add-task-row), .add-task-row { min-height: 52px; padding: 0 6px 0 16px; }
+      .todo-card > .add-task-row { width: auto; }
+      .todo-task-label, .add-task-plus { font-size: 16px; line-height: 22px; }
+      .pop-ball { width: 16px; height: 16px; margin-right: 12px; }
+      .task-options { width: var(--touch-target); height: var(--touch-target); font-size: 20px; }
+      .task-due-badge { font-size: 12px; line-height: 16px; margin-left: 8px; }
+      .task-empty-message { font-size: 15px; line-height: 22px; }
+      .daily-progress { gap: 12px; padding-top: 14px; }
+      .daily-progress-ring { width: 40px; height: 40px; }
+      .daily-progress-ring::before { inset: 4px; }
+      .daily-progress-ring span { font-size: 14px; }
+      .daily-progress-heading { font-size: 13px; line-height: 18px; }
+      #daily-progress-text { font-size: 15px; line-height: 21px; }
+      .review-launch { min-height: var(--touch-target); padding: 0 4px 0 8px; font-size: 14px; }
+
+      /* Calendar card: same idea; 7 date columns fill the card width */
+      .calendar-card {
+        width: 100%; height: auto;
+        display: grid; grid-template-columns: 1fr auto; align-items: center;
+        gap: 10px; padding: 22px 18px 12px;
+      }
+      .calendar-card > * { position: static; left: auto; right: auto; top: auto; bottom: auto; width: auto; height: auto; }
+      .cal-week-bar, .cal-dates-wrap, .calendar-navigation { grid-column: 1 / -1; }
+      .cal-title-num { font-size: 20px; line-height: 26px; }
+      .cal-title-text { font-size: 17px; line-height: 24px; }
+      .cal-week-bar { height: 34px; padding: 0; }
+      .cal-week-bar span { flex: 1; text-align: center; font-size: 13px; line-height: 18px; }
+      .cal-dates-wrap { grid-auto-rows: var(--touch-target); row-gap: 2px; }
+      button.cal-date { width: 100%; max-width: var(--touch-target); height: var(--touch-target); border-radius: 14px; font-size: 15px; }
+      .cal-date.has-tasks::after { width: 4px; height: 4px; bottom: 5px; left: calc(50% - 2px); }
+      .calendar-navigation button { min-width: var(--touch-target); min-height: var(--touch-target); font-size: 15px; }
+      .calendar-navigation #calendar-prev, .calendar-navigation #calendar-next { font-size: 24px; }
+
+      /* Time and water widgets: inner parts use the full card width */
+      .time-remaining-card, .water-intake-card { width: 100%; height: 190px; }
+      .summary-title, .summary-detail, .summary-value, .summary-fill { left: 0; width: 100%; }
+      .summary-title { top: 16px; height: auto; font-size: 14px; line-height: 19px; }
+      .summary-detail { font-size: 13px; line-height: 18px; }
+      .time-remaining-detail { top: 58px; }
+      .water-intake-detail { top: 38px; }
+      .summary-value { top: auto; bottom: 10px; height: auto; font-size: 14px; line-height: 18px; z-index: 1; }
+      .water-controls { top: 66px; left: 50%; transform: translateX(-50%); gap: 12px; }
+      .water-controls button { width: var(--touch-target); height: var(--touch-target); border-radius: 12px; font-size: 20px; }
+
+      /* Notes: 16px text also stops iPhones zooming in when the box is tapped */
+      .notes-card { width: 100%; height: auto; padding-bottom: 20px; }
+      .notes-card > .notes-title { position: static; margin: 18px 20px 12px; font-size: 18px; line-height: 24px; }
+      .notes-save-status { top: 22px; right: 20px; font-size: 12px; line-height: 16px; }
+      .notes-paper { position: relative; left: auto; top: auto; width: auto; height: 140px; margin: 0 20px; }
+      .notes-input { font-size: 16px; line-height: 24px; }
+
+      /* Dialogs and the task menu are enlarged like on desktop; widths are
+         divided by the zoom so they still fit the phone screen. */
+      .task-dialog, .task-options-menu { zoom: var(--ui-zoom); }
+      .task-dialog, .weekly-review-dialog { width: calc((100vw - 24px) / var(--ui-zoom)); padding: 20px; }
+      .task-dialog { max-height: calc((100dvh - 24px) / var(--ui-zoom)); }
+      .task-name-input, .task-dialog select, .task-dialog input[type="date"] { font-size: 12.5px; }
+      .task-close { width: 34px; height: 34px; }
+      .task-action { min-height: 34px; }
+      .task-options-menu button { min-height: 34px; }
+    }
