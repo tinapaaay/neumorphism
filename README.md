@@ -11,6 +11,8 @@ A growing collection of my neumorphic web designs, built with HTML, CSS, and Jav
 | [Alarm Clock](Alarm%20Clock/) | A neumorphic clock interface with alarm controls and a live clock mode. |
 | [Sign Up](Sign%20Up/) | A sign-up UI experiment with password visibility controls and form interactions. |
 
+The root [`index.html`](index.html) is a small landing page that links to each project, so the site's main address opens the collection instead of this README.
+
 ## Project documentation
 
 Each project has its own README, technical requirements, user/state flow, and testing guide. Requirements describe the implemented scope and known limitations. Testing checkboxes are a checklist, not evidence that a case has passed.

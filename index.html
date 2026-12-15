@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neumorphism · Christine Joy Espiritu</title>
+  <meta name="description" content="A collection of neumorphic web designs: a Pomodoro timer, a daily to do list, an alarm clock and a sign-up form.">
+  <style>
+    :root {
+      --neu-base: #EAEAEA;
+      --text-main: #574C57;
+      --text-muted: #6B606B;
+      --raised:
+        8px 8px 16px rgba(163, 177, 198, 0.55),
+        -8px -8px 16px rgba(255, 255, 255, 0.95);
+      --pressed:
+        inset 4px 4px 8px rgba(163, 177, 198, 0.5),
+        inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 4rem 1.5rem;
+      background: var(--neu-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      line-height: 1.1;
+    }
+
+    header p:last-child {
+      max-width: 34rem;
+      margin-top: 1rem;
+      color: var(--text-muted);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    a.card {
+      display: block;
+      height: 100%;
+      padding: 1.75rem;
+      border-radius: 1.5rem;
+      background: var(--neu-base);
+      box-shadow: var(--raised);
+      color: inherit;
+      text-decoration: none;
+      transition: box-shadow 0.2s ease;
+    }
+
+    a.card:hover,
+    a.card:active {
+      box-shadow: var(--pressed);
+    }
+
+    a.card:focus-visible {
+      outline: 3px solid var(--text-main);
+      outline-offset: 4px;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .open {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: inherit;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a.card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Neumorphism</p>
+      <h1>Soft shadows, everyday tools.</h1>
+      <p>A growing collection of my neumorphic web designs, built with HTML, CSS and JavaScript. Pick one to try it.</p>
+    </header>
+
+    <ul>
+      <li>
+        <a class="card" href="Pomodoro%20Timer/">
+          <h2>Pomodoro Timer</h2>
+          <p>A focus timer with a profile, session history, draggable cards and weekly stats.</p>
+          <span class="open" aria-hidden="true">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="To%20do%20list/">
+          <h2>To do list</h2>
+          <p>A daily dashboard with tasks, a live clock, water tracking and notes.</p>
+          <span class="open" aria-hidden="true">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="Alarm%20Clock/">
+          <h2>Alarm Clock</h2>
+          <p>A clock interface with alarm controls and a live clock mode.</p>
+          <span class="open" aria-hidden="true">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="Sign%20Up/">
+          <h2>Sign Up</h2>
+          <p>A sign-up form experiment with password visibility controls.</p>
+          <span class="open" aria-hidden="true">Open →</span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>
+      <p>Made by Christine Joy Espiritu · <a href="https://github.com/tinapaaay/neumorphism">Source on GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>
